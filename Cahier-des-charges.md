@@ -4,7 +4,7 @@ Ce projet entre dans le cadre du cours de Développement Web de 3ème année de 
 # Description
 Le projet concerne une plateforme en ligne pour jouer au Jass. Cette application est développé en Laravel
 
-#Objectifs
+# Objectifs
 ## Principaux
 
 * Rechercher et rejoindre une partie
