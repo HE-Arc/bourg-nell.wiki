@@ -15,3 +15,8 @@
   * Affichage du elo
 * Matchmaking
 
+# Objectifs secondaires
+
+* Participation et organisation de tournois
+
+
