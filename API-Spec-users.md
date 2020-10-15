@@ -1,5 +1,3 @@
-# API Documentation
-
 ## `api/users`
 
 ### `POST api/users`
