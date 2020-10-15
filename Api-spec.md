@@ -1,3 +1,5 @@
+# API Documentatio
+
 ## `api/users`
 
 ### `POST api/users`
@@ -54,6 +56,8 @@ Get user informations
 }
 ```
 
+<hr/>
+
 ### `PATCH api/users/:id`
 
 Patch user informations
@@ -87,6 +91,8 @@ Patch user informations
 }
 ```
 
+<hr/>
+
 ### `PUT api/users/:id`
 
 Put user informations
@@ -119,6 +125,8 @@ Put user informations
     "username": "user foo already exists"
 }
 ```
+
+<hr/>
 
 ### `DELETE api/users/:id`
 
