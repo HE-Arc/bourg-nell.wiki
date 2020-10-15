@@ -146,78 +146,34 @@ Delete user
 
 ### `POST api/games`
 
-Create a game
+Create a game,
+Can only be called by the game server
 
 #### request body
 
 ```
 {
-    user1: string
-    user1: string
-    user1: string
-    user1: string
-    email: string
-    password: string
+    player1: string,
+    player2: string,
+    player3: string,
+    player4: string,
+    scoreLimit: number
 }
 ```
-
-#### response
-
-204 -> success
-
-400 -> errors
-```
-{
-    [field]: string
-}
-```
-
-#### example error body
-
-```json
-{
-    "username": "user foo already exists"
-}
-```
-
-## `api/users/:id`
-
-### `GET api/users/:id`
-
-Get user informations
 
 #### response
 
 200 -> success
 
-404 -> User doesn't exists
-
 ```
 {
-    id: string,
-    username: string
+    gameId: string
 }
 ```
 
-<hr/>
+401 -> not connected
 
-### `PATCH api/users/:id`
-
-Patch user informations
-
-#### request body
-
-```
-{
-    username?: string
-    email?: string
-    password?: string
-}
-```
-
-#### response
-
-204 -> success
+403 -> not gameserver
 
 400 -> errors
 ```
@@ -230,29 +186,57 @@ Patch user informations
 
 ```json
 {
-    "username": "user foo already exists"
+    "player1": "player1 doesn't exists"
 }
 ```
 
-<hr/>
+## `api/games/by-user/:userId`
 
-### `PUT api/users/:id`
+### `GET api/games/by-user/:userId?[limit=int];[start=int]`
 
-Put user informations
+Get games played by user
 
-#### request body
+#### Query parameters
 
-```
-{
-    username: string
-    email: string
-    password: string
-}
-```
+##### limit: int
+
+Number of games to get from the server
+
+default = 20
+
+#### start: int
+
+Describe offset in query
+
+example : limit=20;start=20
+
+Will get the get games [20,21,22,23,...,39,40]
+
+default = 0
+
 
 #### response
 
-204 -> success
+200 -> success
+
+```
+{
+    gameId: string,
+    player1: string,
+    player2: string,
+    player3: string,
+    player4: string,
+    scoreLimit: number,
+    scoreTeam1: number,
+    scoreTeam2: number,
+    gameState: number,
+    creationDate: number
+}[]
+```
+
+401 -> not connected
+
+403 -> not gameserver
 
 400 -> errors
 ```
@@ -265,23 +249,90 @@ Put user informations
 
 ```json
 {
-    "username": "user foo already exists"
+    "player1": "player1 doesn't exists"
 }
 ```
 
+## `api/games/:id`
+
+### `GET api/games/:id`
+
+Get game infos
+
+#### response
+
+200 -> success
+
+```
+{
+    gameId: string,
+    player1: string,
+    player2: string,
+    player3: string,
+    player4: string,
+    scoreLimit: number,
+    scoreTeam1: number,
+    scoreTeam2: number,
+    gameState: number,
+    creationDate: number
+}
+```
+
+404 -> Game doesn't exist
+
+
 <hr/>
 
-### `DELETE api/users/:id`
+### `PATCH api/games/:id`
 
-Delete user
+Patch game informations
+
+#### request body
+
+```
+{
+    scoreTeam1?: number,
+    scoreTeam2?: number,
+    gameState?: number
+}
+```
 
 #### response
 
 204 -> success
 
-401 -> if not connected
+401 -> not connected
 
-403 -> if user connected != :id
+403 -> not game server
+
+400 -> errors
+```
+{
+    [field]: string
+}
+```
+
+#### example error body
+
+```json
+{
+    "gameState": "gameState 42 isn't a valid game state"
+}
+```
+
+<hr/>
+
+### `DELETE api/games/:id`
+
+Delete a game
+
+#### response
+
+204 -> success
+
+401 -> not connected
+
+403 -> not game server
 
 
 
