@@ -94,41 +94,6 @@ Patch user informations
 
 <hr/>
 
-### `PUT api/users/:id`
-
-Put user informations
-
-#### request body
-
-```
-{
-    username: string
-    email: string
-    password: string
-}
-```
-
-#### response
-
-204 -> success
-
-400 -> errors
-```
-{
-    [field]: string
-}
-```
-
-#### example error body
-
-```json
-{
-    "username": "user foo already exists"
-}
-```
-
-<hr/>
-
 ### `DELETE api/users/:id`
 
 Delete user
