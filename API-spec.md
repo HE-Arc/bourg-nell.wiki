@@ -52,7 +52,8 @@ Get user informations
 ```
 {
     id: string,
-    username: string
+    username: string,
+    friends: string[]
 }
 ```
 
