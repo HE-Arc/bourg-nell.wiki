@@ -1,4 +1,4 @@
-# Login
+# User authentification system
 
 ### `POST api/users/login`
 
@@ -22,3 +22,32 @@ Logs a known user in
     "token": string
 }
 ```
+
+
+### `POST api/users/logout`
+
+Logs a user out. The user needs to be logged in before sending this request.
+
+#### request body
+
+```
+{
+    "email": string,
+    "password": string
+}
+```
+
+### `GET api/users/me`
+
+Return the current logged-in user. 
+
+### response body
+```
+{
+    "name": string,
+    "email": string,
+    "profilepicturepath": string,
+}
+```
+
+
