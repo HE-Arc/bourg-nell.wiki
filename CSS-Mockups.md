@@ -9,3 +9,7 @@
 ## Login screen
 
 ![Login screen](https://user-images.githubusercontent.com/13928713/99965221-d660a600-2d94-11eb-956b-091d52d4e47f.png)
+
+## Game screen
+
+![Game screen](https://user-images.githubusercontent.com/13928713/102065184-848dc780-3df8-11eb-94cb-62bf03eed3ec.png)
