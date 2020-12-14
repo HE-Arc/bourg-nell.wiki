@@ -191,5 +191,10 @@ Delete a game
 403 -> not game server
 
 
+### `GET api/games
+
+Return all games
+
+
 
 
