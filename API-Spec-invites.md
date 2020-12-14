@@ -1,3 +1,4 @@
+
 ## `api/invites`
 
 ### `POST api/invites`
