@@ -39,7 +39,7 @@ Logs a user out. The user needs to be logged in before sending this request.
 
 ### `GET api/users/me`
 
-Return the current logged-in user. 
+Return the current logged-in user. Of course, a user needs to be logged-in to send this request.
 
 ### response body
 ```
