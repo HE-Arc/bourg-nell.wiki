@@ -12,3 +12,13 @@ Logs a known user in
     "password": string
 }
 ```
+
+#### response
+
+200 -> success
+
+```
+{
+    "token": string
+}
+```
