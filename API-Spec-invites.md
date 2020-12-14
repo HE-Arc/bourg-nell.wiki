@@ -1,3 +1,4 @@
+ **⚠ WARNING: Thoses routes don't work**
 
 ## `api/invites`
 
