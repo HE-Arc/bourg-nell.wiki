@@ -4,13 +4,13 @@
 
 Create user in database, hash password
 
-Check that email is unique
+Check that email & name are unique
 
 #### request body
 
 ```
 {
-    username: string
+    name: string
     email: string
     password: string
 }
