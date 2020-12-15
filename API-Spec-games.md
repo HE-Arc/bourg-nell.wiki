@@ -1,6 +1,6 @@
 ## `api/games`
 
-### `POST api/games`
+### `POST /games`
 
 Create a game,
 Can only be called by the game server
@@ -46,30 +46,9 @@ Can only be called by the game server
 }
 ```
 
-## `api/games/by-user/:userId`
-
-### `GET api/games/by-user/:userId?[limit=int];[start=int]`
+## `/games/by-user/:userId`
 
 Get games played by user
-
-#### Query parameters
-
-##### limit: int
-
-Number of games to get from the server
-
-default = 20
-
-#### start: int
-
-Describe offset in query
-
-example : limit=20;start=20
-
-Will get the get games [20,21,22,23,...,39,40]
-
-default = 0
-
 
 #### response
 
@@ -109,9 +88,9 @@ default = 0
 }
 ```
 
-## `api/games/:id`
+## `/games/:id`
 
-### `GET api/games/:id`
+### `GET /games/:id`
 
 Get game infos
 
@@ -139,7 +118,7 @@ Get game infos
 
 <hr/>
 
-### `PATCH api/games/:id`
+### `PATCH /games/:id`
 
 Patch game informations
 
@@ -178,7 +157,7 @@ Patch game informations
 
 <hr/>
 
-### `DELETE api/games/:id`
+### `DELETE /games/:id`
 
 Delete a game
 
@@ -191,7 +170,7 @@ Delete a game
 403 -> not game server
 
 
-### `GET api/games`
+### `GET /games`
 
 Return all games
 
