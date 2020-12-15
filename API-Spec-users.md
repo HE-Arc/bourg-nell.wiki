@@ -1,6 +1,6 @@
-## `api/users`
+## `/users-admin`
 
-### `POST api/users`
+### `POST api/users-admin`
 
 Create user in database, hash password
 
@@ -35,9 +35,9 @@ Check that email & name are unique
 }
 ```
 
-## `api/users/:id`
+## `api/users-admin/:id`
 
-### `GET api/users/:id`
+### `GET api/users-admin/:id`
 
 Get user informations
 
@@ -57,7 +57,7 @@ Get user informations
 
 <hr/>
 
-### `PATCH api/users/:id`
+### `PATCH api/users-admin/:id`
 
 Patch user informations
 
@@ -92,7 +92,7 @@ Patch user informations
 
 <hr/>
 
-### `DELETE api/users/:id`
+### `DELETE api/users-admin/:id`
 
 Delete user
 
