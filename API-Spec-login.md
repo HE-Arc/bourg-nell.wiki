@@ -1,5 +1,33 @@
 # User authentification system
 
+### `POST api/users/create`
+
+Create a user
+
+#### request body
+
+```
+{
+    "name": string,
+    "email": string,
+    "password": string
+}
+```
+#### response
+
+200 -> success
+
+```
+{
+    "user": {
+        "name": string,
+        "email": string,
+        "updated_at": string,
+        "created_at": string,
+        "id": int
+    }
+}
+
 ### `POST api/users/login`
 
 Logs a known user in
