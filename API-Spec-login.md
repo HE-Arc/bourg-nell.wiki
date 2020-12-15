@@ -1,6 +1,6 @@
 # User authentification system
 
-### `POST api/users/create`
+### `POST /users/create`
 
 Create a user
 
@@ -29,7 +29,7 @@ Create a user
 }
 ```
 
-### `POST api/users/login`
+### `POST /users/login`
 
 Logs a known user in
 
@@ -53,7 +53,7 @@ Logs a known user in
 ```
 
 
-### `POST api/users/logout`
+### `POST /users/logout`
 
 Logs a user out. The user needs to be logged in before sending this request.
 
@@ -66,7 +66,7 @@ Logs a user out. The user needs to be logged in before sending this request.
 }
 ```
 
-### `GET api/users/me`
+### `GET /users/me`
 
 Return the current logged-in user. Of course, a user needs to be logged-in to send this request.
 
