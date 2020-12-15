@@ -17,7 +17,7 @@ Create a user
 
 200 -> success
 
-```
+```json
 {
     "user": {
         "name": string,
@@ -27,6 +27,7 @@ Create a user
         "id": int
     }
 }
+```
 
 ### `POST api/users/login`
 
