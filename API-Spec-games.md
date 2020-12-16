@@ -1,4 +1,4 @@
-## `api/games`
+## `/games`
 
 ### `POST /games`
 
