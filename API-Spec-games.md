@@ -72,7 +72,7 @@ Get games played by a specific user.
 400 -> errors
 ```json
 {
-    [field]: string
+    "[field]": string
 }
 ```
 
