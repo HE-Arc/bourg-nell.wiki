@@ -6,7 +6,7 @@ Here you will find some general information about the API.
 All the request and response content are JSON objects.
 ## API URL
 #### Base URL
-(https://bourgnell.srvz-webapp.he-arc.ch/)[`https://bourgnell.srvz-webapp.he-arc.ch/`] (try it for a little surprise 😉)
+[https://bourgnell.srvz-webapp.he-arc.ch/](`https://bourgnell.srvz-webapp.he-arc.ch/`) (try it for a little surprise 😉)
 
 ### Example request
 Here you can find some basic examples to use the API :
