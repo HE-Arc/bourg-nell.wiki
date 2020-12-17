@@ -1,82 +1,112 @@
-# User authentification system
 
-### `POST /users/create`
+# `/users`
+## User authentification system
+## `POST /users/create`
 
 Create a user
 
-#### request body
-
-```
+### request body
+```json
 {
     "name": string,
     "email": string,
     "password": string
 }
 ```
-#### response
-
+### response
+### example success body :
 200 -> success
 
-```
+```json
 {
-    "user": {
-        "name": string,
-        "email": string,
-        "updated_at": string,
-        "created_at": string,
-        "id": int
-    }
+    "user": user
 }
 ```
 
-### `POST /users/login`
+400 -> error
+### example error body :
+```json
+{
+    "error": "user exists or name to long. max: 20 characters"
+}
+```
+
+## `POST /users/login`
 
 Logs a known user in
 
-#### request body
+### request body
 
-```
+```json
 {
     "email": string,
     "password": string
 }
 ```
 
-#### response
-
+### response
 200 -> success
-
-```
+### example success body :
+```json
 {
     "token": string
 }
 ```
 
+400 -> bad credentials
 
-### `POST /users/logout`
-
-Logs a user out. The user needs to be logged in before sending this request.
-
-#### request body
-
-```
+### example error body :
+```json
 {
-    "email": string,
-    "password": string
+    "error": "invalid credentials"
 }
 ```
 
-### `GET /users/me`
+## `POST /users/logout`
+
+Logs a user out. The user needs to be logged in before sending this request.
+
+To logout, the users needs to have the JWT in the request header as an Authorization field. The corresponding value is the JWT.
+
+### response
+200 -> success
+### example success body :
+```json
+{
+    "message": "logout"
+}
+```
+
+400 -> error
+
+### example error body :
+```json
+{
+    "error": "invalid token"
+}
+```
+
+## `GET /users/me`
 
 Return the current logged-in user. Of course, a user needs to be logged-in to send this request.
 
 ### response body
-```
+200 -> success
+
+### example success body :
+```json
 {
-    "name": string,
-    "email": string,
-    "profilepicturepath": string,
+    "me": user
 }
 ```
+
+400 -> error
+### example error body :
+```json
+{
+    "error": "invalid token"
+}
+```
+
 
 

@@ -33,7 +33,7 @@ Create a game. Can only be called by an admin user
 }
 ```
 
-### example error body
+### example error body :
 
 ```json
 {

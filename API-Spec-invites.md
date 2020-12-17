@@ -1,4 +1,5 @@
- > **⚠ WARNING: Thoses routes don't work**
+ > **⚠ WARNING: Thoses routes are not working in this version**
+ > This file is for the application's future updates
 
 ## `api/invites`
 
