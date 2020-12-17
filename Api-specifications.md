@@ -1,7 +1,5 @@
-# API Specifications
-
 Welcome on the API explanation page !
-
+---
 Here you will find some general information about the API.
 
 ## Request and response Format
