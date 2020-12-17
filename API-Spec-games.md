@@ -2,7 +2,7 @@
 
 ## `POST /games`
 
-Create a game. Can only be called by an admin user
+Create a game. Need an authenticated admin user.
 
 ### request body
 
@@ -43,7 +43,7 @@ Create a game. Can only be called by an admin user
 ---
 ## ` GET /games/by-user/:userId`
 
-Get games played by a specific user.
+Get games played by a specific user. Need an authenticated user.
 
 ### response
 
@@ -86,7 +86,7 @@ Get games played by a specific user.
 ---
 ## `GET /games/:id`
 
-Get game infos
+Get game infos. Need an authenticated user.
 
 ### response
 
@@ -127,7 +127,7 @@ Get game infos
 
 ## `PATCH /games/:id`
 
-Patch game informations. User needs to be an admin to make this request.
+Patch game informations. Need an authenticated admin user.
 
 ### request body :
 
@@ -139,7 +139,7 @@ Patch game informations. User needs to be an admin to make this request.
 }
 ```
 
-Those attributes are optional. It's possible to update only one of them.
+Those fields are optional. It's possible to update only one of them.
 
 ### response
 
@@ -162,7 +162,7 @@ Those attributes are optional. It's possible to update only one of them.
 
 ## `DELETE /games/:id`
 
-Delete a game, User needs to be an admin to make this request.
+Delete a game. Need an authenticated admin user.
 
 ### response
 200 -> success
@@ -191,8 +191,7 @@ Delete a game, User needs to be an admin to make this request.
 
 
 ## `GET /games`
-
-Return all the current user's games.
+Return all the current user's games. The user needs to be authenticated.
 ### response
 200 -> success
 ### example success body :

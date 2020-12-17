@@ -2,8 +2,9 @@
 # `/users`
 ## User authentification system
 ## `POST /users/create`
+Create user in the database, hash the input password.
 
-Create a user
+Check that email & name are unique.
 
 ### request body
 ```json
@@ -64,9 +65,7 @@ Logs a known user in
 
 ## `POST /users/logout`
 
-Logs a user out. The user needs to be logged in before sending this request.
-
-To logout, the users needs to have the JWT in the request header as an Authorization field. The corresponding value is the JWT.
+Logs a user out. The user needs to be logged in before sending this request. Need an authenticated user.
 
 ### response
 200 -> success
@@ -88,7 +87,7 @@ To logout, the users needs to have the JWT in the request header as an Authoriza
 
 ## `GET /users/me`
 
-Return the current logged-in user. Of course, a user needs to be logged-in to send this request.
+Return the current logged-in user. Need an authenticated user.
 
 ### response body
 200 -> success

@@ -1,105 +1,140 @@
-## `/users-admin`
+# `/users-admin`
 
-### `POST api/users-admin`
+## `POST /users-admin`
 
-Create user in database, hash password
+Create user in the database, hash the given password
 
 Check that email & name are unique
-
-#### request body
-
-```
+> **⚠ WARNING: To create an user with this route you need to already be logged in !**<br>
+> This route is not the same as the /users/login route.
+### request body
+```json
 {
-    name: string
-    email: string
-    password: string
+    "name": string,
+    "email": string,
+    "password": string
+}
+```
+### response
+### example success body :
+200 -> success
+
+```json
+{
+    "user": user
 }
 ```
 
-#### response
+400 -> error
+```
+{
+    [field]: string
+}
+```
+### example error body :
+```json
+{
+    "error": "user exists or name to long. max: 20 characters"
+}
+```
+---
+## `GET /users-admin/:id`
 
-204 -> success
+Get a specific user profile
 
-400 -> errors
+### response
+
+200 -> success
+### example success body :
+```json
+{
+    "user": user
+}
+```
+400 -> error
+```
+{
+    [field]: string
+}
+```
+### example error body :
+```json
+{
+    "message": "user <id> does not exist"
+}
+```
+
+---
+
+## `PATCH /users-admin/:id`
+
+Update user informations. Admin users can update every user profile. A normal user can update only his own profile.
+
+### request body
+
+```json
+{
+    "username"?: string,
+    "email"?: string,
+    "password"?: string,
+}
+```
+Those fields are optional. It's possible to update only one of them.
+
+### response
+
+200 -> success
+### example success body :
+
+```json
+{
+    "user": user
+}
+```
+
+
+400 -> error
 ```
 {
     [field]: string
 }
 ```
 
-#### example error body
+### example error body
 
 ```json
 {
-    "username": "user foo already exists"
+    "message": "duplicate email or name to long. max: 20 characters"
 }
 ```
 
-## `api/users-admin/:id`
+---
 
-### `GET api/users-admin/:id`
-
-Get user informations
-
-#### response
+## `DELETE /users-admin/:id`
+Delete a specific user. Only admin can make this request
+### response
 
 200 -> success
 
-404 -> User doesn't exists
+### example success body :
 
-```
+```json
 {
-    id: string,
-    username: string,
-    friends: string[]
+    "message": "user <id> deleted"
 }
 ```
 
-<hr/>
-
-### `PATCH api/users-admin/:id`
-
-Patch user informations
-
-#### request body
-
-```
-{
-    username?: string
-    email?: string
-    password?: string
-}
-```
-
-#### response
-
-204 -> success
-
-400 -> errors
+400 -> error
 ```
 {
     [field]: string
 }
 ```
 
-#### example error body
+### example error body
 
 ```json
 {
-    "username": "user foo already exists"
+    "message": "user <id> does not exist"
 }
 ```
-
-<hr/>
-
-### `DELETE api/users-admin/:id`
-
-Delete user
-
-#### response
-
-204 -> success
-
-401 -> if not connected
-
-403 -> if user connected != :id
