@@ -3,7 +3,7 @@
 ### `POST /games`
 
 Create a game,
-Can only be called by the game server
+Can only be called by an admin user
 
 #### request body
 
@@ -27,14 +27,10 @@ Can only be called by the game server
 }
 ```
 
-401 -> not connected
-
-403 -> not gameserver
-
-400 -> errors
+400 -> error append
 ```
 {
-    [field]: string
+    error : string
 }
 ```
 
@@ -42,7 +38,7 @@ Can only be called by the game server
 
 ```json
 {
-    "player1": "player1 doesn't exists"
+    "error": "missing parameter(s)"
 }
 ```
 
@@ -56,23 +52,23 @@ Get games played by user
 
 ```
 {
+games: [{
     gameId: string,
-    player1: string,
-    player2: string,
-    player3: string,
-    player4: string,
+    player1: user,
+    player2: user,
+    player3: user,
+    player4: user,
     scoreLimit: number,
     scoreTeam1: number,
     scoreTeam2: number,
     gameState: number,
     creationDate: number
-}[]
+    },
+    {
+    ...
+    }]
+}
 ```
-
-401 -> not connected
-
-403 -> not gameserver
-
 400 -> errors
 ```
 {
@@ -84,7 +80,7 @@ Get games played by user
 
 ```json
 {
-    "player1": "player1 doesn't exists"
+    "message": "user <userId> does not exist"
 }
 ```
 
@@ -101,10 +97,10 @@ Get game infos
 ```
 {
     gameId: string,
-    player1: string,
-    player2: string,
-    player3: string,
-    player4: string,
+    player1: user,
+    player2: user,
+    player3: user,
+    player4: user,
     scoreLimit: number,
     scoreTeam1: number,
     scoreTeam2: number,
@@ -113,10 +109,17 @@ Get game infos
 }
 ```
 
-404 -> Game doesn't exist
+400 -> Game doesn't exist
 
+#### example error body
 
-<hr/>
+```json
+{
+    "message": "user <userId> does not exist"
+}
+```
+
+---
 
 ### `PATCH /games/:id`
 
